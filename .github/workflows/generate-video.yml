@@ -6,6 +6,7 @@ on:
     paths:
       - "script.txt"
       - "build.py"
+      - "minute-mystere-logo.jpg"
       - ".github/workflows/generate-video.yml"
 
 permissions:
@@ -14,29 +15,31 @@ permissions:
 jobs:
   generate-video:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Recuperer le projet
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Installer les outils gratuits
+      - name: Install free tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng python3
+          sudo apt-get install -y ffmpeg python3 python3-pip
+          python3 -m pip install --break-system-packages piper-tts
 
-      - name: Verifier les fichiers
+      - name: Check required files
         run: |
           test -f script.txt
           test -f build.py
+          test -f minute-mystere-logo.jpg
 
-      - name: Generer la video
-        run: |
-          python3 build.py
+      - name: Generate video
+        run: python3 build.py
 
-      - name: Recuperer le MP4
+      - name: Upload video and image credits
         uses: actions/upload-artifact@v4
         with:
           name: minute-mystere-video
-          path: output.mp4
+          path: |
+            output.mp4
+            credits.txt
           if-no-files-found: error
           retention-days: 7
