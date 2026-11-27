@@ -1,1 +1,42 @@
+name: Minute Mystere - Video automatique
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "script.txt"
+      - "build.py"
+      - ".github/workflows/generate-video.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer les outils gratuits
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng python3
+
+      - name: Verifier les fichiers
+        run: |
+          test -f script.txt
+          test -f build.py
+
+      - name: Generer la video
+        run: |
+          python3 build.py
+
+      - name: Recuperer le MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: minute-mystere-video
+          path: output.mp4
+          if-no-files-found: error
+          retention-days: 7
