@@ -1,0 +1,42 @@
+MINUTE MYSTÈRE — PACK FINAL À INSTALLER
+
+Ce pack V2 remplace/ajoute les fichiers nécessaires à la génération automatique.
+
+Améliorations V2 : historique anti-répétition mis en cache entre les runs, réutilisation des visuels au lieu de multiplier les cartes de secours, contrôles qualité du MP4 (résolution, durée et audio), attribution des sources formulée plus prudemment.
+
+À conserver dans ton dépôt :
+- minute-mystere-logo.jpg (ton logo actuel, ne pas remplacer)
+- script.txt (ton script actuel; il sera remplacé automatiquement par un nouveau script au prochain run)
+
+Fichiers à remplacer ou ajouter à la racine :
+- build.py : remplacer
+- generate_script.py : ajouter
+- topics.json : ajouter (banque de 82 sujets)
+- README.md : remplacer
+- .gitignore : ajouter ou compléter
+
+Fichier à remplacer dans le dossier .github/workflows :
+- generate-video.yml : remplacer
+
+Après installation :
+1. Ouvre le dépôt GitHub > Actions.
+2. Choisis « Minute Mystère — génération automatique ».
+3. Appuie sur Run workflow.
+4. Attends que l'exécution soit terminée.
+5. Ouvre l'exécution puis télécharge l'artifact « minute-mystere-[numéro] ».
+6. Il contient output.mp4, le script généré, les sources, les crédits d'images et le plan de scènes.
+
+Le workflow est programmé chaque jour à 08:00 UTC. Il peut aussi être lancé manuellement.
+
+Technologie :
+- Générateur de scripts : Qwen 2.5 3B exécuté localement sur le runner GitHub Actions via Ollama.
+- Recherche documentaire : Wikipédia en français.
+- Voix : Vivienne sur les runs impairs, Remy sur les runs pairs via Edge TTS.
+- Vidéo : FFmpeg, 1080x1920, sous-titres, illustrations Commons, ambiance sonore et logo.
+
+Limites honnêtes :
+- Aucun abonnement ni clé API payante n'est prévu.
+- Le runner GitHub Actions, le service Edge TTS et Wikimedia peuvent avoir des quotas/limites ou changer.
+- Le modèle peut se tromper : relire le script et les sources avant publication.
+- Les images Wikimedia Commons nécessitent le respect de leur licence et des crédits fournis.
+- Ce pack a passé des vérifications statiques de syntaxe et de structure, mais le workflow complet n'a pas encore été exécuté en ligne dans ton dépôt.

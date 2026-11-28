@@ -1,0 +1,414 @@
+{
+  "topics": [
+    {
+      "topic": "Tsutomu Yamaguchi et les deux bombardements",
+      "category": "histoire vraie",
+      "search": "Tsutomu Yamaguchi Hiroshima Nagasaki survivant"
+    },
+    {
+      "topic": "Le signal Wow!",
+      "category": "espace",
+      "search": "signal Wow radioastronomie"
+    },
+    {
+      "topic": "Les gardiens du phare des îles Flannan",
+      "category": "mystère historique",
+      "search": "disparition gardiens phare îles Flannan"
+    },
+    {
+      "topic": "Le lac Nyos et le nuage invisible",
+      "category": "science",
+      "search": "lac Nyos éruption limnique catastrophe"
+    },
+    {
+      "topic": "Le manuscrit de Voynich",
+      "category": "mystère",
+      "search": "manuscrit Voynich"
+    },
+    {
+      "topic": "Apollo 13",
+      "category": "espace",
+      "search": "mission Apollo 13 accident"
+    },
+    {
+      "topic": "Le grand incendie de Londres",
+      "category": "histoire",
+      "search": "grand incendie Londres 1666"
+    },
+    {
+      "topic": "Le paradoxe des jumeaux",
+      "category": "science",
+      "search": "paradoxe des jumeaux relativité"
+    },
+    {
+      "topic": "Le séisme de Lisbonne de 1755",
+      "category": "histoire",
+      "search": "séisme Lisbonne 1755"
+    },
+    {
+      "topic": "Pompéi et l'éruption du Vésuve",
+      "category": "histoire",
+      "search": "Pompéi éruption Vésuve 79"
+    },
+    {
+      "topic": "La foudre en boule",
+      "category": "science",
+      "search": "foudre en boule phénomène"
+    },
+    {
+      "topic": "La sonde Voyager 1",
+      "category": "espace",
+      "search": "Voyager 1 sonde spatiale"
+    },
+    {
+      "topic": "La bataille du cap Matapan",
+      "category": "histoire",
+      "search": "bataille cap Matapan 1941"
+    },
+    {
+      "topic": "Le nombre de Dunbar",
+      "category": "psychologie",
+      "search": "nombre de Dunbar théorie"
+    },
+    {
+      "topic": "L'expérience de Milgram",
+      "category": "psychologie",
+      "search": "expérience Milgram psychologie"
+    },
+    {
+      "topic": "La catastrophe du Hindenburg",
+      "category": "histoire",
+      "search": "catastrophe dirigeable Hindenburg"
+    },
+    {
+      "topic": "La découverte de la pénicilline",
+      "category": "science",
+      "search": "découverte pénicilline Alexander Fleming"
+    },
+    {
+      "topic": "Le royaume de Saba",
+      "category": "histoire",
+      "search": "royaume de Saba histoire"
+    },
+    {
+      "topic": "La grande pyramide de Gizeh",
+      "category": "histoire",
+      "search": "grande pyramide Gizeh construction"
+    },
+    {
+      "topic": "La disparition du vol MH370",
+      "category": "mystère moderne",
+      "search": "vol Malaysia Airlines 370 disparition"
+    },
+    {
+      "topic": "Le projet Manhattan",
+      "category": "histoire",
+      "search": "projet Manhattan histoire bombe atomique"
+    },
+    {
+      "topic": "La mission de la sonde Rosetta",
+      "category": "espace",
+      "search": "mission Rosetta comète 67P"
+    },
+    {
+      "topic": "La mémoire des éléphants",
+      "category": "animaux et science",
+      "search": "mémoire éléphants recherche scientifique"
+    },
+    {
+      "topic": "Le phénomène de l'effet placebo",
+      "category": "psychologie",
+      "search": "effet placebo études"
+    },
+    {
+      "topic": "La ville souterraine de Derinkuyu",
+      "category": "histoire",
+      "search": "Derinkuyu ville souterraine Turquie"
+    },
+    {
+      "topic": "La catastrophe du Titanic",
+      "category": "histoire",
+      "search": "Titanic naufrage 1912"
+    },
+    {
+      "topic": "La guerre des émeus",
+      "category": "histoire insolite",
+      "search": "guerre des émeus Australie 1932"
+    },
+    {
+      "topic": "La pluie de poissons au Honduras",
+      "category": "phénomène naturel",
+      "search": "Lluvia de peces Yoro phénomène"
+    },
+    {
+      "topic": "Le mystérieux signal de BLC1",
+      "category": "espace",
+      "search": "BLC1 signal radio Proxima Centauri"
+    },
+    {
+      "topic": "Le volcan Krakatoa",
+      "category": "science et histoire",
+      "search": "éruption Krakatoa 1883"
+    },
+    {
+      "topic": "Le premier message télégraphique",
+      "category": "histoire des inventions",
+      "search": "premier message télégraphique Morse"
+    },
+    {
+      "topic": "La Mary Celeste",
+      "category": "mystère maritime",
+      "search": "Mary Celeste navire abandonné 1872"
+    },
+    {
+      "topic": "La colonie perdue de Roanoke",
+      "category": "mystère historique",
+      "search": "colonie Roanoke disparition"
+    },
+    {
+      "topic": "L'expédition de Shackleton",
+      "category": "exploration",
+      "search": "expédition Endurance Ernest Shackleton"
+    },
+    {
+      "topic": "Le mécanisme d'Anticythère",
+      "category": "science et histoire",
+      "search": "mécanisme Anticythère ordinateur antique"
+    },
+    {
+      "topic": "Les lignes de Nazca",
+      "category": "archéologie",
+      "search": "lignes de Nazca Pérou"
+    },
+    {
+      "topic": "Les statues moaï de l'île de Pâques",
+      "category": "histoire",
+      "search": "moaï île de Pâques statues"
+    },
+    {
+      "topic": "La bibliothèque d'Alexandrie",
+      "category": "histoire",
+      "search": "bibliothèque Alexandrie antique"
+    },
+    {
+      "topic": "Les soldats de terre cuite de Qin",
+      "category": "histoire",
+      "search": "armée de terre cuite Qin Shi Huang"
+    },
+    {
+      "topic": "Le béton romain",
+      "category": "science et histoire",
+      "search": "béton romain composition durabilité"
+    },
+    {
+      "topic": "Le feu grégeois",
+      "category": "histoire des inventions",
+      "search": "feu grégeois empire byzantin"
+    },
+    {
+      "topic": "La catastrophe de Halifax",
+      "category": "histoire",
+      "search": "explosion Halifax 1917"
+    },
+    {
+      "topic": "La catastrophe de Bhopal",
+      "category": "histoire contemporaine",
+      "search": "catastrophe Bhopal 1984"
+    },
+    {
+      "topic": "La catastrophe de Tchernobyl",
+      "category": "histoire et science",
+      "search": "accident nucléaire Tchernobyl 1986"
+    },
+    {
+      "topic": "L'explosion de Tunguska",
+      "category": "science",
+      "search": "événement Tunguska 1908"
+    },
+    {
+      "topic": "Le grand raz-de-marée de 2004",
+      "category": "histoire contemporaine",
+      "search": "séisme tsunami océan Indien 2004"
+    },
+    {
+      "topic": "Le sauvetage des mineurs chiliens",
+      "category": "histoire vraie",
+      "search": "sauvetage mineurs Chili 2010"
+    },
+    {
+      "topic": "Le crash dans les Andes",
+      "category": "histoire vraie",
+      "search": "vol 571 Andes survie 1972"
+    },
+    {
+      "topic": "Stanislav Petrov et l'alerte nucléaire",
+      "category": "histoire vraie",
+      "search": "Stanislav Petrov fausse alerte nucléaire"
+    },
+    {
+      "topic": "Vasili Arkhipov et la crise des missiles",
+      "category": "histoire",
+      "search": "Vasili Arkhipov sous-marin crise Cuba"
+    },
+    {
+      "topic": "D. B. Cooper",
+      "category": "mystère moderne",
+      "search": "D B Cooper détournement avion disparition"
+    },
+    {
+      "topic": "La grande inondation de mélasse de Boston",
+      "category": "histoire insolite",
+      "search": "Great Molasses Flood Boston 1919"
+    },
+    {
+      "topic": "La tour de Babel dans l'histoire",
+      "category": "histoire des civilisations",
+      "search": "tour de Babel récit historique"
+    },
+    {
+      "topic": "Le tardigrade",
+      "category": "science et animaux",
+      "search": "tardigrade résistance extrême"
+    },
+    {
+      "topic": "La danse des abeilles",
+      "category": "science et animaux",
+      "search": "danse des abeilles communication"
+    },
+    {
+      "topic": "L'écholocation des chauves-souris",
+      "category": "science et animaux",
+      "search": "écholocation chauves-souris"
+    },
+    {
+      "topic": "L'intelligence des poulpes",
+      "category": "science et animaux",
+      "search": "intelligence poulpe cognition"
+    },
+    {
+      "topic": "Les corbeaux et leurs outils",
+      "category": "science et animaux",
+      "search": "corbeaux utilisation outils recherche"
+    },
+    {
+      "topic": "La migration des papillons monarques",
+      "category": "science et animaux",
+      "search": "migration papillon monarque"
+    },
+    {
+      "topic": "La bioluminescence",
+      "category": "science",
+      "search": "bioluminescence organismes"
+    },
+    {
+      "topic": "Les abysses et la vie sans lumière",
+      "category": "science",
+      "search": "faune abyssale océan profondeurs"
+    },
+    {
+      "topic": "Le champ magnétique terrestre",
+      "category": "science",
+      "search": "champ magnétique terrestre inversion"
+    },
+    {
+      "topic": "Les étoiles à neutrons",
+      "category": "espace",
+      "search": "étoile à neutrons densité"
+    },
+    {
+      "topic": "Les trous noirs",
+      "category": "espace",
+      "search": "trou noir astrophysique horizon événements"
+    },
+    {
+      "topic": "Les exoplanètes",
+      "category": "espace",
+      "search": "exoplanète découverte méthode"
+    },
+    {
+      "topic": "Le télescope Hubble",
+      "category": "espace",
+      "search": "télescope spatial Hubble histoire"
+    },
+    {
+      "topic": "Le télescope James Webb",
+      "category": "espace",
+      "search": "télescope spatial James Webb mission"
+    },
+    {
+      "topic": "Les robots martiens",
+      "category": "espace",
+      "search": "rovers Mars Curiosity Perseverance"
+    },
+    {
+      "topic": "La dilatation du temps",
+      "category": "science",
+      "search": "dilatation du temps relativité"
+    },
+    {
+      "topic": "L'effet Stroop",
+      "category": "psychologie",
+      "search": "effet Stroop psychologie"
+    },
+    {
+      "topic": "La dissonance cognitive",
+      "category": "psychologie",
+      "search": "dissonance cognitive théorie"
+    },
+    {
+      "topic": "Le biais du témoin",
+      "category": "psychologie",
+      "search": "effet témoin psychologie expérience"
+    },
+    {
+      "topic": "La synesthésie",
+      "category": "psychologie et cerveau",
+      "search": "synesthésie neurologie"
+    },
+    {
+      "topic": "La mémoire et les faux souvenirs",
+      "category": "psychologie",
+      "search": "faux souvenirs mémoire recherches"
+    },
+    {
+      "topic": "La découverte de l'ADN",
+      "category": "science",
+      "search": "découverte structure ADN Franklin Watson Crick"
+    },
+    {
+      "topic": "CRISPR et l'édition génétique",
+      "category": "science",
+      "search": "CRISPR édition génome découverte"
+    },
+    {
+      "topic": "Ada Lovelace et le premier programme",
+      "category": "histoire des inventions",
+      "search": "Ada Lovelace premier programme informatique"
+    },
+    {
+      "topic": "Hedy Lamarr et le saut de fréquence",
+      "category": "histoire des inventions",
+      "search": "Hedy Lamarr frequency hopping invention"
+    },
+    {
+      "topic": "Alan Turing et Enigma",
+      "category": "histoire et science",
+      "search": "Alan Turing Enigma cryptanalyse"
+    },
+    {
+      "topic": "Le premier ordinateur ENIAC",
+      "category": "histoire des inventions",
+      "search": "ENIAC premier ordinateur électronique"
+    },
+    {
+      "topic": "La ruée vers l'or du Klondike",
+      "category": "histoire",
+      "search": "ruée vers l'or Klondike 1896"
+    },
+    {
+      "topic": "Le mystère du triangle des Bermudes",
+      "category": "mystère et légendes",
+      "search": "triangle des Bermudes explications légende"
+    }
+  ]
+}
