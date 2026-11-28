@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+output.mp4
+audio.wav
+*.mp3
+*.wav
+.cache/
+.ollama/
+.script_history.json
