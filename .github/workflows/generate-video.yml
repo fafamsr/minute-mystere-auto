@@ -1,45 +1,121 @@
-name: Minute Mystere - Video automatique
+
+name: Minute Mystère — génération automatique
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
   push:
     paths:
-      - "script.txt"
       - "build.py"
-      - "minute-mystere-logo.jpg"
+      - "generate_script.py"
+      - "topics.json"
       - ".github/workflows/generate-video.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: minute-mystere-video-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  generate-video:
+  generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install free tools
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache du modèle local (Qwen 2.5 3B)
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: minute-mystere-ollama-qwen25-3b-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            minute-mystere-ollama-qwen25-3b-${{ runner.os }}-
+
+      - name: Restaurer l'historique éditorial
+        uses: actions/cache@v4
+        with:
+          path: .script_history.json
+          key: minute-mystere-history-${{ github.run_id }}
+          restore-keys: |
+            minute-mystere-history-
+
+      - name: Installer les outils gratuits
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3 python3-pip
-          python3 -m pip install --break-system-packages piper-tts
+          sudo apt-get install -y ffmpeg curl
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts pillow
 
-      - name: Check required files
+      - name: Installer Ollama
         run: |
-          test -f script.txt
-          test -f build.py
-          test -f minute-mystere-logo.jpg
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull qwen2.5:3b
 
-      - name: Generate video
-        run: python3 build.py
+      - name: Générer un nouveau script sourcé
+        env:
+          OLLAMA_MODEL: qwen2.5:3b
+          SCRIPT_MIN_WORDS: "105"
+          SCRIPT_MAX_WORDS: "145"
+        run: python generate_script.py
 
-      - name: Upload video and image credits
+      - name: Générer la vidéo verticale
+        run: python build.py
+
+      - name: Contrôle final
+        run: |
+          set -euo pipefail
+          test -s output.mp4
+          test -s script.txt
+          test -s script_sources.txt
+          test -s script_metadata.json
+          test -s credits.txt
+          python - <<'PY'
+          import json, subprocess
+          p = subprocess.run([
+              "ffprobe", "-v", "error", "-show_streams", "-show_format",
+              "-of", "json", "output.mp4"
+          ], check=True, capture_output=True, text=True)
+          data = json.loads(p.stdout)
+          streams = data.get("streams", [])
+          video = next((x for x in streams if x.get("codec_type") == "video"), None)
+          audio = next((x for x in streams if x.get("codec_type") == "audio"), None)
+          if not video or not audio:
+              raise SystemExit("QC: piste vidéo ou audio manquante")
+          if (video.get("width"), video.get("height")) != (1080, 1920):
+              raise SystemExit("QC: format vidéo incorrect")
+          seconds = float(data.get("format", {}).get("duration", 0))
+          if not 20 <= seconds <= 100:
+              raise SystemExit(f"QC: durée inhabituelle {seconds:.1f}s")
+          print(f"QC OK: 1080x1920, audio présent, durée {seconds:.1f}s")
+          PY
+
+      - name: Récupérer la vidéo et ses sources
         uses: actions/upload-artifact@v4
         with:
-          name: minute-mystere-video
+          name: minute-mystere-${{ github.run_number }}
           path: |
             output.mp4
+            script.txt
+            script_sources.txt
+            script_metadata.json
             credits.txt
+            scene_plan.json
           if-no-files-found: error
           retention-days: 7
