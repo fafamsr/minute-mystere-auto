@@ -186,13 +186,11 @@ def validate_script(script: str, sources: list[dict]) -> str:
     script=clean(script)
     script=re.sub(r"(?i)^(script|voix off|narration)\s*:\s*","",script)
     script=script.strip(' "\n')
-    # Le modèle doit produire un script, pas une explication ou un plan.
     n=count_words(script)
     if n<MIN_WORDS or n>MAX_WORDS:
         raise ValueError(f"Script hors longueur cible : {n} mots (limites {MIN_WORDS}-{MAX_WORDS})")
     if len(re.findall(r"\b(?:source|extrait|wikipédia|selon l'article)\b",script,re.I))>1:
         raise ValueError("Le texte contient des commentaires de rédaction")
-    # Vérification légère des nombres/date : chaque chiffre du script doit apparaître dans les sources.
     source_blob=" ".join(s["extract"] for s in sources)
     script_numbers=set(re.findall(r"\b\d[\d.,:/-]*\b",script))
     source_numbers=set(re.findall(r"\b\d[\d.,:/-]*\b",source_blob))
@@ -200,6 +198,20 @@ def validate_script(script: str, sources: list[dict]) -> str:
     if unsupported:
         raise ValueError("Chiffres/dates non présents dans les sources : "+", ".join(sorted(unsupported)))
     return script
+
+def split_hook_and_body(script: str) -> tuple[str, str]:
+    """Split at the first sentence boundary; tolerate a one-sentence model draft."""
+    text = clean(script)
+    parts = re.split(r"(?<=[.!?…])\s+", text, maxsplit=1)
+    if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+        return parts[0].strip(), parts[1].strip()
+
+    # Fallback: split at a strong clause boundary if the model omitted sentence punctuation.
+    parts = re.split(r"(?<=[;:])\s+", text, maxsplit=1)
+    if len(parts) == 2 and count_words(parts[0]) >= 8 and count_words(parts[1]) >= 20:
+        return parts[0].strip(), parts[1].strip()
+
+    raise ValueError("Impossible d'isoler une accroche : le script doit contenir au moins deux phrases.")
 
 def main() -> int:
     topics=load_topics()
@@ -227,18 +239,12 @@ def main() -> int:
         for e in errors[-5:]: print(" -",e)
         return 2
 
-    # Mise en scène éditoriale : accroche immédiate, signature de marque,
-    # développement narratif, puis phrase de clôture.
-    sentences = re.split(r"(?<=[.!?…])\\s+", script.strip())
-    if len(sentences) < 2:
-        raise ValueError("Script trop court pour séparer l'accroche de la narration.")
-    hook = sentences[0].strip()
-    body = " ".join(sentences[1:]).strip()
+    hook, body = split_hook_and_body(script)
     final_script = (
         hook
-        + "\\n\\nUne minute pour découvrir l’incroyable.\\n\\n"
+        + "\n\nUne minute pour découvrir l’incroyable.\n\n"
         + body
-        + "\\n\\nBienvenue dans Minute Mystère."
+        + "\n\nBienvenue dans Minute Mystère."
     )
     word_total=count_words(final_script)
     SCRIPT_PATH.write_text(final_script+"\n",encoding="utf-8")
@@ -254,8 +260,10 @@ def main() -> int:
         "word_count":word_total,"estimated_seconds_at_135_wpm":round(word_total/135*60,1),
         "voice":"fr-FR-VivienneMultilingualNeural" if run_seed()%2 else "fr-FR-RemyMultilingualNeural",
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),"model":MODEL,
-        "generator_version":"4.0",
-        "editorial_note":"Génération assistée par modèle; vérification humaine nécessaire.", "brand_layout":"hook_signature_story_welcome", "fact_check_status":"human_review_required"}
+        "generator_version":"4.1",
+        "editorial_note":"Génération assistée par modèle; vérification humaine nécessaire.",
+        "brand_layout":"hook_signature_story_welcome",
+        "fact_check_status":"human_review_required"}
     META_PATH.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     history.setdefault("topics",[]).append(selected["topic"])
     history.setdefault("pages",[]).extend(s["title"] for s in sources)
