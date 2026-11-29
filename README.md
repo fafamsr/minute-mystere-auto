@@ -1,42 +1,47 @@
-# Minute Mystère — génération automatique
+# Minute Mystère — génération automatique V4
 
-Ce dépôt génère une vidéo TikTok verticale avec un script original assisté par un modèle local, une narration française, des illustrations et des sous-titres.
+Ce dépôt prépare automatiquement des vidéos verticales en français pour **Minute Mystère**. La génération est automatisée ; **la publication sur TikTok reste manuelle**.
 
 ## Fonctionnement
-1. Le workflow sélectionne un sujet depuis `topics.json` et évite les sujets récents grâce à `.script_history.json` (conservé via le cache GitHub Actions).
-2. Il recherche des pages Wikipédia en français et récupère leurs extraits.
-3. Il fait rédiger un script par Qwen 2.5 3B, exécuté localement sur le runner GitHub Actions via Ollama.
-4. Il vérifie la longueur et certains éléments factuels (notamment les nombres) avant de remplacer `script.txt`.
-5. Edge TTS produit la narration française : Vivienne pour les exécutions impaires, Remy pour les paires.
-6. FFmpeg crée le MP4 1080×1920, les sous-titres, l'ambiance sonore, les visuels Wikimedia Commons, le watermark et la carte finale.
-7. Le MP4 et les sources sont déposés dans l'artifact de l'exécution.
+1. Le générateur choisit un sujet dans `topics.json` et consulte l'historique pour limiter les répétitions.
+2. Il recherche des pages et extraits sur Wikipédia en français.
+3. Qwen 2.5 3B, exécuté avec Ollama dans le runner GitHub Actions, rédige une narration à partir des extraits.
+4. Des contrôles vérifient notamment la longueur et la présence des nombres dans les extraits. Ces contrôles ne constituent pas une vérification factuelle exhaustive.
+5. Le script est organisé avec une accroche en premier, la signature « Une minute pour découvrir l’incroyable. », le récit, puis « Bienvenue dans Minute Mystère. ».
+6. Edge TTS produit une voix française alternée entre Vivienne et Remy.
+7. FFmpeg crée une vidéo 1080 × 1920 avec narration, sous-titres, visuels, watermark discret et carte finale.
+8. Le workflow vérifie le fichier vidéo et publie un artifact téléchargeable dans l'exécution GitHub Actions.
 
-## Lancer manuellement
-GitHub → dépôt `fafamsr/minute-mystere-auto` → **Actions** → **Minute Mystère — génération automatique** → **Run workflow**.
+## Fréquence
+Le workflow est programmé deux fois par jour à **08:00 et 17:00 UTC** :
+- France métropolitaine en hiver : environ 09:00 et 18:00.
+- France métropolitaine en été : environ 10:00 et 19:00.
 
-Le workflow est aussi programmé quotidiennement à 08:00 UTC (09:00 en France en hiver, 10:00 en été). GitHub peut décaler les exécutions programmées.
+GitHub Actions peut retarder ou omettre une exécution programmée. Un lancement manuel reste possible depuis **GitHub → Actions → Minute Mystère — génération automatique → Run workflow**.
 
-La banque `topics.json` contient 82 sujets variés (histoire, science, mystères, espace, psychologie et histoires vraies), sélectionnés avec rotation pour limiter les répétitions.
-
-## Fichiers
-- `generate_script.py` : recherche documentaire et rédaction assistée locale.
-- `topics.json` : banque de sujets et requêtes de recherche.
+## Fichiers principaux
+- `generate_script.py` : recherche documentaire, rédaction et structure éditoriale.
+- `topics.json` : banque de sujets.
 - `build.py` : narration et rendu vidéo.
 - `.github/workflows/generate-video.yml` : orchestration complète.
+- `minute-mystere-logo.jpg` : logo original du projet.
 
 ## Coût et limites
-Aucune clé API payante ni abonnement à un service d'IA n'est configuré. Qwen tourne localement sur le runner via Ollama. GitHub Actions pour dépôt public et les services Edge TTS/Wikimedia peuvent néanmoins avoir des limites, des quotas ou des changements de disponibilité. La génération n'est donc pas garantie illimitée ni 100 % sans interruption.
+Aucune clé API payante n'est configurée. Le modèle Qwen est lancé dans le runner GitHub Actions via Ollama. GitHub Actions, Edge TTS et Wikimedia peuvent toutefois appliquer des limites, quotas ou changements de disponibilité : une utilisation gratuite et illimitée ne peut pas être garantie.
 
-## Qualité et vérification
-Le générateur s'appuie sur les extraits Wikipédia et demande au modèle de ne pas inventer. Les vérifications automatiques ne prouvent pas chaque phrase : une relecture avant publication reste recommandée, surtout pour les sujets controversés. Les textes Wikipédia sont réutilisables selon les conditions de licence indiquées sur les pages (notamment CC BY-SA); les images Wikimedia Commons ont leurs propres licences et crédits, fournis dans `credits.txt`. Respecter les conditions propres à chaque fichier et vérifier les attributions avant publication.
+## Vérification éditoriale indispensable
+Les scripts sont assistés par un modèle et reposent sur les extraits trouvés. La validation automatique est limitée : elle ne prouve pas chaque affirmation, ne garantit pas l'absence d'erreur et ne remplace pas la consultation des sources. **Relis le script et les sources avant toute publication.**
 
-## Alternance des voix
-- Exécution impaire : `fr-FR-VivienneMultilingualNeural`
-- Exécution paire : `fr-FR-RemyMultilingualNeural`
+Les images de Wikimedia Commons ont des licences individuelles. Consulte `credits.txt` et respecte les conditions d'attribution de chaque fichier avant publication. Le fichier `script_sources.txt` récapitule les pages utilisées.
 
-Le compteur de run GitHub détermine l'alternance. Un lancement manuel compte aussi comme une exécution.
+## Voix
+- Runs impairs : `fr-FR-VivienneMultilingualNeural`.
+- Runs pairs : `fr-FR-RemyMultilingualNeural`.
 
+Le compteur d'exécution GitHub détermine l'alternance ; un lancement manuel compte aussi comme une exécution.
 
-## Contrôles V2
-
-La V2 restaure et sauvegarde l’historique des sujets via le cache GitHub Actions, évite les cartes de secours répétitives en réutilisant les visuels disponibles, et vérifie automatiquement que le MP4 final est vertical 1080×1920, possède une piste audio et une durée plausible. Cela améliore la robustesse, mais ne remplace pas le visionnage éditorial : la synchronisation des sous-titres reste estimée par durée et le modèle peut produire des erreurs factuelles.
+## Limites techniques connues
+- Le minutage des sous-titres est estimé à partir du texte et de la durée audio ; il ne s'agit pas d'un alignement mot à mot.
+- Les visuels sont sélectionnés automatiquement à partir de recherches Wikimedia et peuvent ne pas illustrer parfaitement chaque phrase. Vérifie le rendu avant publication.
+- Le contrôle qualité vérifie la présence, le format et la durée du MP4, mais ne juge pas la qualité éditoriale ou esthétique.
+- Le workflow complet doit encore être exécuté dans ton dépôt GitHub pour confirmer son bon fonctionnement sur ton compte.

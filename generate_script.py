@@ -227,7 +227,19 @@ def main() -> int:
         for e in errors[-5:]: print(" -",e)
         return 2
 
-    final_script=script+"\n\nUne minute pour découvrir l’incroyable.\nBienvenue dans Minute Mystère."
+    # Mise en scène éditoriale : accroche immédiate, signature de marque,
+    # développement narratif, puis phrase de clôture.
+    sentences = re.split(r"(?<=[.!?…])\\s+", script.strip())
+    if len(sentences) < 2:
+        raise ValueError("Script trop court pour séparer l'accroche de la narration.")
+    hook = sentences[0].strip()
+    body = " ".join(sentences[1:]).strip()
+    final_script = (
+        hook
+        + "\\n\\nUne minute pour découvrir l’incroyable.\\n\\n"
+        + body
+        + "\\n\\nBienvenue dans Minute Mystère."
+    )
     word_total=count_words(final_script)
     SCRIPT_PATH.write_text(final_script+"\n",encoding="utf-8")
     source_lines=["SOURCES — MINUTE MYSTÈRE",f"Sujet : {selected['topic']}","",
@@ -242,8 +254,8 @@ def main() -> int:
         "word_count":word_total,"estimated_seconds_at_135_wpm":round(word_total/135*60,1),
         "voice":"fr-FR-VivienneMultilingualNeural" if run_seed()%2 else "fr-FR-RemyMultilingualNeural",
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),"model":MODEL,
-        "generator_version":"2.1",
-        "editorial_note":"Génération assistée par modèle; les sources doivent être relues avant publication."}
+        "generator_version":"4.0",
+        "editorial_note":"Génération assistée par modèle; vérification humaine nécessaire.", "brand_layout":"hook_signature_story_welcome", "fact_check_status":"human_review_required"}
     META_PATH.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     history.setdefault("topics",[]).append(selected["topic"])
     history.setdefault("pages",[]).extend(s["title"] for s in sources)

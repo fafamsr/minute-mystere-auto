@@ -1,42 +1,42 @@
-MINUTE MYSTÈRE — PACK FINAL À INSTALLER
+MINUTE MYSTÈRE — PACK COMPLET V4
 
-Ce pack V2 remplace/ajoute les fichiers nécessaires à la génération automatique.
+Ce ZIP contient le dépôt complet, avec les fichiers V4 déjà appliqués.
+Le logo d'origine minute-mystere-logo.jpg est conservé.
 
-Améliorations V2 : historique anti-répétition mis en cache entre les runs, réutilisation des visuels au lieu de multiplier les cartes de secours, contrôles qualité du MP4 (résolution, durée et audio), attribution des sources formulée plus prudemment.
+CE QUE CHANGE LA V4
+- Deux générations programmées par jour : 08:00 et 17:00 UTC.
+- Structure de narration : accroche, signature de marque, histoire, phrase de clôture.
+- Métadonnées indiquant que la vérification humaine reste nécessaire.
+- Documentation et consignes d'installation actualisées.
 
-À conserver dans ton dépôt :
-- minute-mystere-logo.jpg (ton logo actuel, ne pas remplacer)
-- script.txt (ton script actuel; il sera remplacé automatiquement par un nouveau script au prochain run)
+CE QUI NE CHANGE PAS
+- Le nom et l'identité visuelle Minute Mystère.
+- Les deux voix françaises alternées.
+- La génération vidéo verticale 1080 × 1920.
+- Le choix des sujets et la base technique existante.
+- La publication TikTok : elle reste MANUELLE. Aucun envoi automatique sur TikTok n'est configuré.
 
-Fichiers à remplacer ou ajouter à la racine :
-- build.py : remplacer
-- generate_script.py : ajouter
-- topics.json : ajouter (banque de 82 sujets)
-- README.md : remplacer
-- .gitignore : ajouter ou compléter
+INSTALLATION
+1. Télécharge ce ZIP et décompresse-le.
+2. Ouvre ton dépôt GitHub fafamsr/minute-mystere-auto.
+3. Remplace les fichiers du dépôt par ceux de ce dossier, en conservant l'arborescence.
+4. Vérifie en particulier le dossier .github/workflows/ et son fichier generate-video.yml.
+5. Valide les modifications sur la branche main.
+6. Dans GitHub, ouvre Actions puis « Minute Mystère — génération automatique ».
+7. Lance « Run workflow » pour faire un premier test.
+8. À la fin, ouvre l'exécution et télécharge l'artifact minute-mystere-[numéro].
 
-Fichier à remplacer dans le dossier .github/workflows :
-- generate-video.yml : remplacer
+L'artifact contient normalement la vidéo MP4, le script, les sources, les crédits d'images et le plan de scènes.
 
-Après installation :
-1. Ouvre le dépôt GitHub > Actions.
-2. Choisis « Minute Mystère — génération automatique ».
-3. Appuie sur Run workflow.
-4. Attends que l'exécution soit terminée.
-5. Ouvre l'exécution puis télécharge l'artifact « minute-mystere-[numéro] ».
-6. Il contient output.mp4, le script généré, les sources, les crédits d'images et le plan de scènes.
+HORAIRES
+Le planning est 08:00 et 17:00 UTC, soit environ 09:00/18:00 en France en hiver et 10:00/19:00 en été. GitHub peut décaler ou omettre des exécutions programmées.
 
-Le workflow est programmé chaque jour à 08:00 UTC. Il peut aussi être lancé manuellement.
+LIMITES À CONNAÎTRE
+- Le projet n'utilise pas de clé API payante, mais GitHub Actions, Edge TTS et Wikimedia ont des limites de service possibles.
+- Les contrôles automatiques ne garantissent pas l'exactitude de toutes les affirmations. Relis le script et ses sources.
+- Le timing des sous-titres est estimé, pas aligné mot à mot.
+- Les visuels automatiques peuvent parfois être imparfaitement liés au passage raconté.
+- Vérifie les crédits et licences des images dans credits.txt.
+- Le workflow doit être testé sur ton dépôt après installation ; ce ZIP n'atteste pas encore d'une exécution réussie sur ton compte.
 
-Technologie :
-- Générateur de scripts : Qwen 2.5 3B exécuté localement sur le runner GitHub Actions via Ollama.
-- Recherche documentaire : Wikipédia en français.
-- Voix : Vivienne sur les runs impairs, Remy sur les runs pairs via Edge TTS.
-- Vidéo : FFmpeg, 1080x1920, sous-titres, illustrations Commons, ambiance sonore et logo.
-
-Limites honnêtes :
-- Aucun abonnement ni clé API payante n'est prévu.
-- Le runner GitHub Actions, le service Edge TTS et Wikimedia peuvent avoir des quotas/limites ou changer.
-- Le modèle peut se tromper : relire le script et les sources avant publication.
-- Les images Wikimedia Commons nécessitent le respect de leur licence et des crédits fournis.
-- Ce pack a passé des vérifications statiques de syntaxe et de structure, mais le workflow complet n'a pas encore été exécuté en ligne dans ton dépôt.
+IMPORTANT : la vidéo est générée et mise à disposition dans GitHub Actions. Tu la télécharges puis tu la publies toi-même sur TikTok.

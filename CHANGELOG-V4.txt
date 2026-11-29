@@ -1,0 +1,9 @@
+MINUTE MYSTÈRE — NOTES DE VERSION V4
+
+- Planification ajustée à deux exécutions quotidiennes (08:00 et 17:00 UTC).
+- Narration réorganisée : première phrase en accroche, signature de marque immédiatement après, récit ensuite, phrase de clôture à la fin.
+- Métadonnées du script enrichies pour signaler explicitement la nécessité d'une vérification humaine.
+- README et INSTALLATION mis à jour avec les horaires, limites et étapes de test.
+- Logo original et fichiers de production existants conservés.
+
+Aucune publication automatique TikTok n'a été ajoutée.
